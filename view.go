@@ -545,7 +545,15 @@ func (m *model) statsPanel(l layout) string {
 	if at := m.ratingsAt[id]; id != "" && !at.IsZero() {
 		right = "fetched " + ago(at)
 	}
-	return box(title, right, lines, l.rw, l.bodyH, false)
+	ih := l.bodyH - 2
+	m.statsOff = clamp(m.statsOff, 0, max(0, len(lines)-ih))
+	if len(lines) > ih {
+		if right != "" {
+			right += " · "
+		}
+		right += fmt.Sprintf("%d%%", (m.statsOff+ih)*100/len(lines))
+	}
+	return box(title, right, lines[m.statsOff:], l.rw, l.bodyH, m.focus != paneApps)
 }
 
 func (m *model) yearLines(reviews []*Review, iw int) []string {
@@ -637,8 +645,10 @@ func (m *model) footer() string {
 		left = hint("any key", "close help")
 	default:
 		switch {
+		case m.stats && m.focus != paneApps:
+			left = hint("j/k", "scroll", "h", "apps", "s", "back to reviews", "R", "refetch", "?", "help", "q", "quit")
 		case m.stats:
-			left = hint("s", "back to reviews", "j/k", "app", "R", "refetch", "?", "help", "q", "quit")
+			left = hint("j/k", "app", "l", "charts", "s", "back to reviews", "R", "refetch", "?", "help", "q", "quit")
 		case m.focus == paneApps:
 			left = hint("j/k", "app", "enter", "reviews", "s", "ratings", "u", "unanswered", "R", "refetch", "?", "help", "q", "quit")
 		default:

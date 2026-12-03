@@ -70,6 +70,7 @@ type model struct {
 	revCur    int
 	revOff    int
 	detailOff int
+	statsOff  int
 
 	unansweredOnly bool
 	stars          int
@@ -657,15 +658,15 @@ func (m *model) onKey(msg tea.KeyPressMsg) tea.Cmd {
 	case "?":
 		m.mode = modeHelp
 	case "tab":
-		m.focus = (m.focus + 1) % 3
+		m.focus = (m.focus + 1) % m.paneCount()
 	case "shift+tab":
-		m.focus = (m.focus + 2) % 3
+		m.focus = (m.focus + m.paneCount() - 1) % m.paneCount()
 	case "h", "left":
 		if m.focus > paneApps {
 			m.focus--
 		}
 	case "l", "right", "enter":
-		if m.focus < paneDetail {
+		if int(m.focus) < int(m.paneCount())-1 {
 			m.focus++
 		}
 	case "j", "down":
@@ -682,7 +683,11 @@ func (m *model) onKey(msg tea.KeyPressMsg) tea.Cmd {
 		return m.move(1 << 30)
 	case "s":
 		m.stats = !m.stats
+		m.statsOff = 0
 		if m.stats {
+			if m.focus == paneDetail {
+				m.focus = paneReviews
+			}
 			return m.ensureRatings(false)
 		}
 	case "u":
@@ -716,8 +721,19 @@ func (m *model) onKey(msg tea.KeyPressMsg) tea.Cmd {
 	return nil
 }
 
+// The ratings view is a single panel on the right, so it has one focus stop there.
+func (m *model) paneCount() pane {
+	if m.stats {
+		return 2
+	}
+	return 3
+}
+
 func (m *model) pageSize() int {
 	l := m.layout()
+	if m.stats && m.focus != paneApps {
+		return max(l.bodyH-3, 1)
+	}
 	switch m.focus {
 	case paneApps:
 		return max(l.bodyH-3, 1)
@@ -728,12 +744,16 @@ func (m *model) pageSize() int {
 }
 
 func (m *model) move(d int) tea.Cmd {
+	if m.stats && m.focus != paneApps {
+		m.statsOff = clamp(m.statsOff+d, 0, 1<<20)
+		return nil
+	}
 	switch m.focus {
 	case paneApps:
 		before := m.appCur
 		m.appCur = clamp(m.appCur+d, 0, len(m.apps))
 		if m.appCur != before {
-			m.revCur, m.revOff = 0, 0
+			m.revCur, m.revOff, m.statsOff = 0, 0, 0
 			m.refilter()
 			if m.stats {
 				return m.ensureRatings(false)
@@ -870,8 +890,11 @@ func (m *model) paneAt(x, y int) (pane, bool) {
 	if x < l.sw {
 		return paneApps, true
 	}
-	if m.stats || m.mode == modeHelp {
+	if m.mode == modeHelp {
 		return 0, false
+	}
+	if m.stats {
+		return paneReviews, true
 	}
 	if y < l.listH {
 		return paneReviews, true
@@ -891,7 +914,7 @@ func (m *model) onWheel(msg tea.MouseWheelMsg) tea.Cmd {
 	if msg.Button == tea.MouseWheelUp {
 		d = -3
 	}
-	if p != paneDetail {
+	if p != paneDetail && !(m.stats && p != paneApps) {
 		d /= 3
 	}
 	prev := m.focus
@@ -917,6 +940,9 @@ func (m *model) onClick(msg tea.MouseClickMsg) tea.Cmd {
 			return m.move(i - m.appCur)
 		}
 	case paneReviews:
+		if m.stats {
+			break
+		}
 		if i := m.revOff + msg.Y - 1; msg.Y >= 1 && msg.Y < l.listH-1 && i < len(m.visible) {
 			return m.move(i - m.revCur)
 		}

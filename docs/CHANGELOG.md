@@ -9,3 +9,4 @@
 2026-12-03 22:17 — A refetch that was already running when a response was sent no longer hides that response; it is reapplied when the fetch lands.
 2026-12-03 22:17 — asc calls are killed after 2 minutes, so a hung asc no longer holds a fetch slot and the spinner forever.
 2026-12-03 22:17 — Cache directory is now 0700 and its files 0600 (existing caches are tightened on start), because they hold real customer reviews.
+2026-12-03 22:17 — The ratings view can be focused (l or tab) and scrolled with j/k, paging keys or the mouse wheel, so long country lists are reachable.

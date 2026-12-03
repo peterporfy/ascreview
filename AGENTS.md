@@ -49,7 +49,7 @@ tmux details that matter:
 | `asc.go` | the **only** file that runs `asc`; parses its JSON into `App`, `Review`, `Response`, `Ratings` |
 | `cache.go` | cache directory, read/write helpers and maximum ages; the file names (`apps.json`, `reviews-<id>.json`, `ratings-<id>.json`) and the calls are in `model.go` |
 | `model.go` | state, key and mouse handling, background sync queue |
-| `view.go` | all rendering; one exception to "rendering is pure": `detailPanel` clamps `m.detailOff`, and `move` relies on that |
+| `view.go` | all rendering; one exception to "rendering is pure": `detailPanel` and `statsPanel` clamp their scroll offsets (`m.detailOff`, `m.statsOff`), and `move` relies on that |
 | `demo.go` | made-up data for `--demo` |
 
 ## Things that are easy to get wrong

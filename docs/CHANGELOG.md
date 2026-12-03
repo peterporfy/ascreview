@@ -13,3 +13,4 @@
 2026-12-03 22:17 — Clicking the bottom border of the apps panel no longer selects an app that is scrolled out of view.
 2026-12-03 22:17 — Clearing a reply draft and pressing esc now discards it instead of bringing the old text back.
 2026-12-03 22:17 — Help text corrected: u describes the age limit, s mentions All apps, and demo mode no longer names the cache directory.
+2026-12-03 22:24 — The asc timeout now also fires when a killed asc leaves a child process holding its output (found in revalidation).

@@ -61,6 +61,8 @@ func runASC(args ...string) ([]byte, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), ascTimeout)
 	defer cancel()
 	cmd := exec.CommandContext(ctx, "asc", args...)
+	// A killed asc can leave a child holding the output pipes, and Run would then wait forever.
+	cmd.WaitDelay = 5 * time.Second
 	var stdout, stderr bytes.Buffer
 	cmd.Stdout = &stdout
 	cmd.Stderr = &stderr

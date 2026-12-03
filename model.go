@@ -79,6 +79,9 @@ type model struct {
 	replyTo *Review
 	drafts  map[string]string
 	sending bool
+	sent    map[string]sentRecord
+
+	fetchStarted map[string]time.Time
 
 	status    string
 	statusErr bool
@@ -111,6 +114,12 @@ type sentMsg struct {
 
 type tickMsg struct{}
 
+type sentRecord struct {
+	appID string
+	resp  *Response
+	at    time.Time
+}
+
 func newModel(opts options) *model {
 	ta := textarea.New()
 	ta.Prompt = ""
@@ -128,8 +137,11 @@ func newModel(opts options) *model {
 		errs:        map[string]string{},
 		loading:     map[string]bool{},
 		drafts:      map[string]string{},
-		ta:          ta,
-		focus:       paneApps,
+		sent:        map[string]sentRecord{},
+
+		fetchStarted: map[string]time.Time{},
+		ta:           ta,
+		focus:        paneApps,
 	}
 
 	var ac appsCache
@@ -165,6 +177,25 @@ func (m *model) setReviews(id string, reviews []Review, at time.Time) {
 	}
 	m.reviews[id] = ptrs
 	m.reviewsAt[id] = at
+}
+
+// A fetch that began before a send finished may not include that response yet,
+// so put it back; a fetch that began afterwards is authoritative.
+func (m *model) reapplySent(appID string) {
+	for id, rec := range m.sent {
+		if rec.appID != appID {
+			continue
+		}
+		if !m.fetchStarted[appID].Before(rec.at) {
+			delete(m.sent, id)
+			continue
+		}
+		for _, r := range m.reviews[appID] {
+			if r.ID == id {
+				r.Response = rec.resp
+			}
+		}
+	}
 }
 
 func (m *model) saveReviews(id string) {
@@ -283,6 +314,7 @@ func (m *model) pump() tea.Cmd {
 		id := m.queue[0]
 		m.queue = m.queue[1:]
 		m.loading[id] = true
+		m.fetchStarted[id] = time.Now()
 		m.inFlight++
 		cmds = append(cmds, fetchReviewsCmd(id))
 	}
@@ -520,6 +552,7 @@ func (m *model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		} else {
 			delete(m.errs, msg.appID)
 			m.setReviews(msg.appID, msg.reviews, time.Now())
+			m.reapplySent(msg.appID)
 			m.saveReviews(msg.appID)
 			m.sortApps()
 			m.refilter()
@@ -553,6 +586,7 @@ func (m *model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 					r.Response = msg.resp
 				}
 			}
+			m.sent[msg.reviewID] = sentRecord{m.replyTo.AppID, msg.resp, time.Now()}
 			delete(m.drafts, msg.reviewID)
 			m.saveReviews(m.replyTo.AppID)
 		}

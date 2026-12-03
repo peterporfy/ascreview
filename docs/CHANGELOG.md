@@ -6,3 +6,4 @@
 2026-12-03 22:10 — Added a demo-data screenshot to the top of the README.
 2026-12-03 22:45 — Added AGENTS.md (with CLAUDE.md importing it), validated by a cold agent and corrected; STATE.md now holds status and known bugs only.
 2026-12-03 22:17 — Only y publishes at the confirmation prompt; enter no longer sends, so a stray keypress cannot post a public reply.
+2026-12-03 22:17 — A refetch that was already running when a response was sent no longer hides that response; it is reapplied when the fetch lands.

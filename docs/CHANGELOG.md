@@ -11,3 +11,4 @@
 2026-12-03 22:17 — Cache directory is now 0700 and its files 0600 (existing caches are tightened on start), because they hold real customer reviews.
 2026-12-03 22:17 — The ratings view can be focused (l or tab) and scrolled with j/k, paging keys or the mouse wheel, so long country lists are reachable.
 2026-12-03 22:17 — Clicking the bottom border of the apps panel no longer selects an app that is scrolled out of view.
+2026-12-03 22:17 — Clearing a reply draft and pressing esc now discards it instead of bringing the old text back.

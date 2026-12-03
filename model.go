@@ -840,6 +840,8 @@ func (m *model) onReplyKey(msg tea.KeyPressMsg) tea.Cmd {
 		if text := m.ta.Value(); strings.TrimSpace(text) != "" {
 			m.drafts[m.replyTo.ID] = text
 			m.setStatus("draft kept for this session, press r to continue", false)
+		} else {
+			delete(m.drafts, m.replyTo.ID)
 		}
 		m.mode = modeNormal
 		m.replyTo = nil

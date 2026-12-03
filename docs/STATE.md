@@ -16,5 +16,4 @@ First version works against a real account: browsing, filters, ratings charts, r
 
 ## Known bugs (found by a cold review on 2026-12-03, not fixed)
 
-- Opening a saved draft, deleting all its text and pressing `esc` does not discard the draft.
 - Help text: `u` says "without a response" and ignores the age limit; `s` says "selected app" but also works on All apps; in `--demo` the help still names the cache directory.

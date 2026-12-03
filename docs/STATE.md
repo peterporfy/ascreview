@@ -16,6 +16,5 @@ First version works against a real account: browsing, filters, ratings charts, r
 
 ## Known bugs (found by a cold review on 2026-12-03, not fixed)
 
-- Clicking the bottom border of the apps panel selects an app that is scrolled out of view.
 - Opening a saved draft, deleting all its text and pressing `esc` does not discard the draft.
 - Help text: `u` says "without a response" and ignores the age limit; `s` says "selected app" but also works on All apps; in `--demo` the help still names the cache directory.

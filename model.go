@@ -936,7 +936,7 @@ func (m *model) onClick(msg tea.MouseClickMsg) tea.Cmd {
 	m.focus = p
 	switch p {
 	case paneApps:
-		if i := m.appOff + msg.Y - 1; msg.Y >= 1 && i <= len(m.apps) {
+		if i := m.appOff + msg.Y - 1; msg.Y >= 1 && msg.Y < l.bodyH-1 && i <= len(m.apps) {
 			return m.move(i - m.appCur)
 		}
 	case paneReviews:

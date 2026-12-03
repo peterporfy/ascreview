@@ -72,7 +72,7 @@ tmux details that matter:
 - Interface colours use the terminal's ANSI palette (red `"1"`, green `"2"`, yellow `"3"`, cyan `"6"`, grey `"8"`), so the app follows the user's theme. Only per-app colours are fixed hex values, picked by hashing the app ID into 12 colours; collisions are expected.
 - The apps sidebar is always on the left and the right side is always reviews above review text; help and ratings temporarily replace the right side, and the list shrinks while replying. Nothing else moves. Vim-style keys, a short footer of the current keys, and `?` for the main list (it omits some aliases such as arrows, paging keys and `0`). Keep new features inside that pattern.
 - Sending a response always asks for confirmation first.
-- Cache lives in the user cache directory (`~/Library/Caches/ascreview` on macOS; `ASCREVIEW_CACHE_DIR` overrides). It holds real customer reviews: never copy it into the repo.
+- Cache lives in the user cache directory (`~/Library/Caches/ascreview` on macOS; `ASCREVIEW_CACHE_DIR` overrides). It holds real customer reviews: never copy it into the repo. The directory is `0700` and its files `0600`.
 
 ## Repo habits
 

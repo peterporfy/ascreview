@@ -49,7 +49,7 @@ func readCache(name string, v any) bool {
 
 func writeCache(name string, v any) error {
 	dir := cacheDir()
-	if err := os.MkdirAll(dir, 0o755); err != nil {
+	if err := os.MkdirAll(dir, 0o700); err != nil {
 		return err
 	}
 	b, err := json.Marshal(v)
@@ -57,10 +57,22 @@ func writeCache(name string, v any) error {
 		return err
 	}
 	tmp := filepath.Join(dir, name+".tmp")
-	if err := os.WriteFile(tmp, b, 0o644); err != nil {
+	if err := os.WriteFile(tmp, b, 0o600); err != nil {
 		return err
 	}
 	return os.Rename(tmp, filepath.Join(dir, name))
+}
+
+// Caches written by earlier versions were world-readable; they hold customer reviews.
+func tightenCachePermissions() {
+	dir := cacheDir()
+	if os.Chmod(dir, 0o700) != nil {
+		return
+	}
+	files, _ := filepath.Glob(filepath.Join(dir, "*.json"))
+	for _, f := range files {
+		os.Chmod(f, 0o600)
+	}
 }
 
 func fresh(t time.Time, ttl time.Duration) bool {

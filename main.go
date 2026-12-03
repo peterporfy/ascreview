@@ -30,6 +30,10 @@ func main() {
 		}
 	}
 
+	if !opts.demo {
+		tightenCachePermissions()
+	}
+
 	if _, err := tea.NewProgram(newModel(opts)).Run(); err != nil {
 		fmt.Fprintln(os.Stderr, "ascreview:", err)
 		os.Exit(1)

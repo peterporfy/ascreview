@@ -606,7 +606,7 @@ func (m *model) helpLines() []string {
 		k("j/k  ↑/↓", "move in the focused panel"),
 		k("g/G", "first / last"),
 		k("ctrl+d/ctrl+u", "page down / up"),
-		k("tab  h/l", "switch panel (apps, reviews, review text)"),
+		k("tab  h/l", "switch panel (apps, reviews, review text, or the charts)"),
 		"",
 		section("Filter"),
 		k("u", "only reviews still needing a reply (the ● ones)"),

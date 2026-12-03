@@ -16,3 +16,4 @@
 2026-12-03 22:24 — The asc timeout now also fires when a killed asc leaves a child process holding its output (found in revalidation).
 2026-12-03 22:24 — A leftover temporary cache file from an older version can no longer make a new cache file world-readable.
 2026-12-03 22:24 — Closing an empty reply clears the "response is empty" message instead of leaving it in the footer.
+2026-12-03 22:24 — Help, README, AGENTS.md and STATE.md updated for ratings scrolling, cache permissions, the timeout and testing with a fake asc.

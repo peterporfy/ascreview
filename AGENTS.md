@@ -38,7 +38,7 @@ tmux details that matter:
 - `--demo` uses made-up data with a fixed seed (`demo.go`): it calls nothing, reads and writes no cache, and looks the same on every run apart from dates, which are relative to today.
 - `--offline` shows the owner's real cached data without calling `asc`.
 - Running with no flags calls `asc` for real and needs the owner's login (see Safety).
-- The code paths `--demo` skips (JSON parsing in `asc.go`, the sync queue, cache reads and writes, error states) have no fixtures, so they can only be exercised against the real account.
+- The code paths `--demo` skips (JSON parsing in `asc.go`, the sync queue, cache reads and writes, error states) have no fixtures. To exercise them without the real account, put a fake executable named `asc` (a script that prints canned JSON, sleeps or fails) first on `PATH`, point `ASCREVIEW_CACHE_DIR` at a scratch directory, confirm with `which asc`, and run without flags.
 - In zsh, a command held in a variable is not word-split: write `asc reviews list ...` out in full instead of `asc $cmd`.
 
 ## Layout

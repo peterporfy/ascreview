@@ -2,7 +2,9 @@ package main
 
 import (
 	"bytes"
+	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"os/exec"
 	"sort"
@@ -51,12 +53,21 @@ type Ratings struct {
 	ByCountry    []CountryRating `json:"byCountry"`
 }
 
+const ascTimeout = 2 * time.Minute
+
+var errASCTimeout = errors.New("timed out")
+
 func runASC(args ...string) ([]byte, error) {
-	cmd := exec.Command("asc", args...)
+	ctx, cancel := context.WithTimeout(context.Background(), ascTimeout)
+	defer cancel()
+	cmd := exec.CommandContext(ctx, "asc", args...)
 	var stdout, stderr bytes.Buffer
 	cmd.Stdout = &stdout
 	cmd.Stderr = &stderr
 	if err := cmd.Run(); err != nil {
+		if ctx.Err() == context.DeadlineExceeded {
+			return nil, fmt.Errorf("asc %s: %w after %s", args[0], errASCTimeout, ascTimeout)
+		}
 		msg := strings.TrimSpace(stderr.String())
 		if msg == "" {
 			msg = err.Error()
@@ -165,6 +176,9 @@ func fetchRatings(appID string) (*Ratings, error) {
 
 func sendResponse(reviewID, body string) (*Response, error) {
 	out, err := runASC("reviews", "respond", "--review-id", reviewID, "--response", body)
+	if errors.Is(err, errASCTimeout) {
+		return nil, fmt.Errorf("%w; the response may still have been sent, press R to check", err)
+	}
 	if err != nil {
 		return nil, err
 	}

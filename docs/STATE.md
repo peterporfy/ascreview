@@ -18,7 +18,6 @@ First version works against a real account: browsing, filters, ratings charts, r
 
 - Clicking the bottom border of the apps panel selects an app that is scrolled out of view.
 - Opening a saved draft, deleting all its text and pressing `esc` does not discard the draft.
-- `asc` calls have no timeout, so a hung `asc` holds a fetch slot and the spinner forever.
 - The ratings view does not scroll, so a long "By country" list is cut off.
 - Cache files are written world-readable (`0644`) although they hold real customer reviews.
 - Help text: `u` says "without a response" and ignores the age limit; `s` says "selected app" but also works on All apps; in `--demo` the help still names the cache directory.

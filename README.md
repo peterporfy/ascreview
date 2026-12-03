@@ -33,3 +33,7 @@ Flags: `--offline` (cache only, never calls `asc`), `--refresh` (refetch everyth
 ## Cache
 
 `~/Library/Caches/ascreview` on macOS (`ASCREVIEW_CACHE_DIR` overrides it). Apps and ratings are refetched after 24 h, reviews after 6 h, or on `R`.
+
+## License
+
+BSD 3-Clause, see [LICENSE](LICENSE).

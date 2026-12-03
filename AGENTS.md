@@ -12,7 +12,7 @@ A Go terminal UI for App Store customer reviews. It is a wrapper over the `asc` 
 
 ## Safety: replies are public
 
-`asc reviews respond` publishes a developer response on the App Store under the owner's name. **Never send a real response while developing or testing.** Use `--demo`, where sending is simulated. In a real session, `r`, `ctrl+s` and then `y`, `Y` **or `enter`** publishes; `n` or any other key backs out.
+`asc reviews respond` publishes a developer response on the App Store under the owner's name. **Never send a real response while developing or testing.** Use `--demo`, where sending is simulated. In a real session, `r`, `ctrl+s` and then `y` publishes; any other key, `enter` included, backs out.
 
 Default to `--demo` for all development. Run without it only when the owner asks: startup is read-only (`apps list`, `reviews list`, `reviews ratings`), but it calls the API once per app and writes real customer reviews into the cache.
 

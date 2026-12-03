@@ -600,7 +600,7 @@ func (m *model) onKey(msg tea.KeyPressMsg) tea.Cmd {
 		return m.onReplyKey(msg)
 	case modeConfirm:
 		switch key {
-		case "y", "Y", "enter":
+		case "y", "Y":
 			body := strings.TrimSpace(m.ta.Value())
 			m.sending = true
 			m.mode = modeReply

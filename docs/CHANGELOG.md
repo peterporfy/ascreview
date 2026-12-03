@@ -14,3 +14,4 @@
 2026-12-03 22:17 — Clearing a reply draft and pressing esc now discards it instead of bringing the old text back.
 2026-12-03 22:17 — Help text corrected: u describes the age limit, s mentions All apps, and demo mode no longer names the cache directory.
 2026-12-03 22:24 — The asc timeout now also fires when a killed asc leaves a child process holding its output (found in revalidation).
+2026-12-03 22:24 — A leftover temporary cache file from an older version can no longer make a new cache file world-readable.

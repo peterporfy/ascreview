@@ -57,6 +57,8 @@ func writeCache(name string, v any) error {
 		return err
 	}
 	tmp := filepath.Join(dir, name+".tmp")
+	// WriteFile keeps the mode of an existing file, so a leftover from an older version would stay world-readable.
+	os.Remove(tmp)
 	if err := os.WriteFile(tmp, b, 0o600); err != nil {
 		return err
 	}

@@ -1,5 +1,7 @@
 # ascreview
 
+![ascreview showing the reviews of one app, with demo data](docs/screenshot.png)
+
 A terminal UI for App Store reviews. It is a thin wrapper over the [`asc`](https://github.com/rorkai/App-Store-Connect-CLI) CLI: every fetch and every reply is an `asc` call, and results are cached locally.
 
 - All your apps in a sidebar, colour-coded, with a count of reviews still waiting for a reply.

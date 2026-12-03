@@ -3,3 +3,4 @@
 2026-12-03 19:00 — Added .gitignore and a feature summary in the README; initialised git and pushed to a private GitHub repo.
 2026-12-03 19:15 — Added BSD 3-Clause license.
 2026-12-03 19:40 — Added --demo: made-up apps, reviews and ratings for screenshots; nothing is fetched, sent or cached.
+2026-12-03 22:10 — Added a demo-data screenshot to the top of the README.

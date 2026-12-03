@@ -12,3 +12,4 @@
 2026-12-03 22:17 — The ratings view can be focused (l or tab) and scrolled with j/k, paging keys or the mouse wheel, so long country lists are reachable.
 2026-12-03 22:17 — Clicking the bottom border of the apps panel no longer selects an app that is scrolled out of view.
 2026-12-03 22:17 — Clearing a reply draft and pressing esc now discards it instead of bringing the old text back.
+2026-12-03 22:17 — Help text corrected: u describes the age limit, s mentions All apps, and demo mode no longer names the cache directory.

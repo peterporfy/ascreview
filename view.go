@@ -597,6 +597,10 @@ func (m *model) yearLines(reviews []*Review, iw int) []string {
 func (m *model) helpLines() []string {
 	section := func(name string) string { return sBold.Render(name) }
 	k := func(keys, desc string) string { return "  " + fit(sKey.Render(keys), 18) + desc }
+	source := "Data comes from the asc CLI and is cached in " + cacheDir()
+	if m.opts.demo {
+		source = "Demo data: nothing is fetched, sent or cached."
+	}
 	return []string{
 		section("Move"),
 		k("j/k  ↑/↓", "move in the focused panel"),
@@ -605,7 +609,7 @@ func (m *model) helpLines() []string {
 		k("tab  h/l", "switch panel (apps, reviews, review text)"),
 		"",
 		section("Filter"),
-		k("u", "only reviews without a response"),
+		k("u", "only reviews still needing a reply (the ● ones)"),
 		k("1-5", "only that star rating (same key again clears)"),
 		k("/", "search title, text, nickname, territory"),
 		k("n", "jump to the next unanswered review"),
@@ -614,14 +618,14 @@ func (m *model) helpLines() []string {
 		section("Act"),
 		k("r", "reply to the selected review, or edit your response"),
 		k("ctrl+s", "send the response (asks before publishing)"),
-		k("s", "ratings charts for the selected app"),
+		k("s", "ratings charts: one app, or all apps compared"),
 		k("R", "refetch the selected app (on All apps: everything)"),
 		k("q", "quit"),
 		"",
 		section("Marks"),
 		"  " + sWarn.Render("●") + " unanswered   " + sDim.Render("○") + " unanswered but too old to count   " + sGood.Render("✓") + " response published   " + sDim.Render("◌") + " response pending",
 		"",
-		sDim.Render("Data comes from the asc CLI and is cached in " + cacheDir()),
+		sDim.Render(source),
 	}
 }
 

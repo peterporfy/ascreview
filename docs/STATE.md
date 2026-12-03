@@ -13,7 +13,3 @@ First version works against a real account: browsing, filters, ratings charts, r
 - 30 apps share 12 colours, so some collide.
 - No delete-response, no review summarizations, no translation.
 - The response timestamp after sending falls back to the local clock when `asc` does not return one.
-
-## Known bugs (found by a cold review on 2026-12-03, not fixed)
-
-- Help text: `u` says "without a response" and ignores the age limit; `s` says "selected app" but also works on All apps; in `--demo` the help still names the cache directory.

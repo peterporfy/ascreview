@@ -1,0 +1,3 @@
+2026-12-03 18:10 — First version: Go TUI over the asc CLI (apps sidebar, reviews list, detail, reply editor, ratings charts, local JSON cache).
+2026-12-03 18:40 — Unanswered reviews older than 180 days (--unanswered-days) no longer count in badges, the u filter or n; they show a dim ○ instead.
+2026-12-03 19:00 — Added .gitignore and a feature summary in the README; initialised git and pushed to a private GitHub repo.

@@ -842,6 +842,7 @@ func (m *model) onReplyKey(msg tea.KeyPressMsg) tea.Cmd {
 			m.setStatus("draft kept for this session, press r to continue", false)
 		} else {
 			delete(m.drafts, m.replyTo.ID)
+			m.setStatus("", false)
 		}
 		m.mode = modeNormal
 		m.replyTo = nil

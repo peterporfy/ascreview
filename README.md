@@ -13,7 +13,7 @@ A terminal UI for App Store reviews. It is a thin wrapper over the [`asc`](https
 
 Needs `asc` in `PATH`, already logged in (`asc auth login`).
 
-Flags: `--offline` (cache only, never calls `asc`), `--refresh` (refetch everything on start), `--unanswered-days N` (unanswered reviews older than N days are not counted, default 180, 0 counts all), `--no-mouse` (leave the mouse to the terminal so text can be selected).
+Flags: `--demo` (made-up apps and reviews for screenshots; nothing is fetched, sent or cached), `--offline` (cache only, never calls `asc`), `--refresh` (refetch everything on start), `--unanswered-days N` (unanswered reviews older than N days are not counted, default 180, 0 counts all), `--no-mouse` (leave the mouse to the terminal so text can be selected).
 
 ## Keys
 

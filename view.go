@@ -653,6 +653,8 @@ func (m *model) footer() string {
 		right = sDim.Render(m.status)
 	case m.syncLabel() != "":
 		right = m.spinner() + " " + sDim.Render(m.syncLabel())
+	case m.opts.demo:
+		right = sDim.Render("demo data")
 	case m.opts.offline:
 		right = sDim.Render("offline")
 	}

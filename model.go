@@ -37,6 +37,7 @@ const (
 
 type options struct {
 	offline bool
+	demo    bool
 	noMouse bool
 	refresh bool
 }
@@ -132,7 +133,9 @@ func newModel(opts options) *model {
 	}
 
 	var ac appsCache
-	if readCache("apps.json", &ac) {
+	if opts.demo {
+		m.loadDemo()
+	} else if readCache("apps.json", &ac) {
 		m.apps = ac.Apps
 		for _, a := range m.apps {
 			m.loadAppCache(a.ID)
@@ -165,6 +168,9 @@ func (m *model) setReviews(id string, reviews []Review, at time.Time) {
 }
 
 func (m *model) saveReviews(id string) {
+	if m.opts.demo {
+		return
+	}
 	out := make([]Review, len(m.reviews[id]))
 	for i, r := range m.reviews[id] {
 		out[i] = *r
@@ -249,6 +255,10 @@ func (m *model) enqueueStale(force bool) tea.Cmd {
 }
 
 func (m *model) enqueue(ids ...string) tea.Cmd {
+	if m.opts.demo {
+		m.setStatus("demo data: nothing to refetch", false)
+		return nil
+	}
 	if m.opts.offline {
 		m.setStatus("offline: showing cached data only", false)
 		return nil
@@ -550,6 +560,9 @@ func (m *model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		m.replyTo = nil
 		m.ta.Blur()
 		m.setStatus("response sent, Apple publishes it after a short delay", false)
+		if m.opts.demo {
+			m.setStatus("demo: nothing was sent", false)
+		}
 		m.refilter()
 		return m, nil
 
@@ -592,7 +605,11 @@ func (m *model) onKey(msg tea.KeyPressMsg) tea.Cmd {
 			m.sending = true
 			m.mode = modeReply
 			m.setStatus("", false)
-			return tea.Batch(sendResponseCmd(m.replyTo.ID, body), m.startTick())
+			send := sendResponseCmd(m.replyTo.ID, body)
+			if m.opts.demo {
+				send = demoSendCmd(m.replyTo.ID, body)
+			}
+			return tea.Batch(send, m.startTick())
 		default:
 			m.mode = modeReply
 		}
@@ -742,7 +759,7 @@ func (m *model) startReply() tea.Cmd {
 	if r == nil {
 		return nil
 	}
-	if m.opts.offline {
+	if m.opts.offline && !m.opts.demo {
 		m.setStatus("offline: cannot send responses", true)
 		return nil
 	}

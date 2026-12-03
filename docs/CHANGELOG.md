@@ -4,3 +4,4 @@
 2026-12-03 19:15 — Added BSD 3-Clause license.
 2026-12-03 19:40 — Added --demo: made-up apps, reviews and ratings for screenshots; nothing is fetched, sent or cached.
 2026-12-03 22:10 — Added a demo-data screenshot to the top of the README.
+2026-12-03 22:45 — Added AGENTS.md (with CLAUDE.md importing it), validated by a cold agent and corrected; STATE.md now holds status and known bugs only.
